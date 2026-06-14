@@ -1,0 +1,28 @@
+<div *ngIf="chef$ | async as c; else loading" class="row">
+  <div class="col-md-5">
+    <img [src]="c.photo" class="img-fluid rounded shadow-sm" [alt]="c.fullName" />
+  </div>
+
+  <div class="col-md-7">
+    <h2>{{ c.fullName }}</h2>
+    <p>
+      <span class="badge bg-secondary">{{ c.speciality }}</span>
+      <span class="badge bg-info text-dark">{{ c.experienceYears }} an(s) d'expérience — {{ c.experienceYears | niveau }}</span>
+    </p>
+    <p *ngIf="c.signatureDish"><strong>Plat signature :</strong> {{ c.signatureDish }}</p>
+    <p *ngIf="c.bio" style="white-space: pre-line;">{{ c.bio }}</p>
+
+    <a [routerLink]="['/chef', c.id, 'edit']" class="btn btn-outline-primary btn-sm mb-3">
+      ✏️ Modifier
+    </a>
+    <button class="btn btn-outline-danger btn-sm mb-3" (click)="onChefDeleted(c.id)">
+      🗑️ Supprimer
+    </button>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p class="text-muted">Chargement…</p>
+</ng-template>
+
+<a routerLink="/chefs" class="btn btn-link mt-3">← Retour</a>
